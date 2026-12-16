@@ -86,7 +86,7 @@ mypy main.py workflow.py agents utils scripts
 ```
 
 On pull requests and pushes to `main`, [CI](.github/workflows/tests.yml) runs
-pytest on Python 3.11, 3.12, 3.13 and 3.15. Ruff and mypy run on Python 3.15.
+pytest on Python 3.11 through 3.15. Ruff and mypy run on Python 3.15.
 
 The suite proves the logic but never contacts a model. To validate against your
 actual provider — schema compliance, token capture, context headroom — run:
