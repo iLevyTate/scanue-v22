@@ -4,6 +4,8 @@
 
 <img width="2560" height="1280" alt="GitHub social preview, 1280 × 640@2x" src="https://github.com/user-attachments/assets/3741b8ea-2be5-439a-8f36-b1f3a191bdd7" />
 
+[Current source](https://github.com/iLevyTate/scanue-v22) · [Release 1.3.0](https://github.com/iLevyTate/scanue-v22/releases/tag/1.3.0) · [Changes since 1.3.0](CHANGELOG.md#unreleased)
+
 ## **Overview**
 SCANUE v22 is a brain-inspired, **multi-agent** CLI that orchestrates specialized “PFC region” agents using **LangGraph**. It focuses on decomposing a task (DLPFC) and then conditionally invoking only the necessary specialist agents (VMPFC/OFC/ACC) before final integration (MPFC).
 
@@ -78,12 +80,13 @@ See `docs/local_models.md` for examples and recommendations.
 ## **Testing**
 ```bash
 pip install -e ".[dev]"
-pytest tests/       # 217 tests, fully offline — no provider, no API key
+pytest tests/       # Fully offline, no provider or API key required
 ruff check .
 mypy main.py workflow.py agents utils scripts
 ```
 
-CI runs all three on every push and pull request, across Python 3.11–3.13.
+On pull requests and pushes to `main`, [CI](.github/workflows/tests.yml) runs
+pytest on Python 3.11, 3.12, 3.13 and 3.15. Ruff and mypy run on Python 3.15.
 
 The suite proves the logic but never contacts a model. To validate against your
 actual provider — schema compliance, token capture, context headroom — run:
