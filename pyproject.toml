@@ -24,7 +24,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0,<10.0",
-    "pytest-asyncio>=0.23,<2.0",
+    "pytest-asyncio>=0.24,<2.0",
     # Upper bounds matter more for linters than for libraries: they gate CI, and
     # a new release that adds default rules turns a green build red with no code
     # change. Validated against ruff 0.16 and mypy 2.3; raise deliberately.
@@ -92,3 +92,4 @@ python_functions = ["test_*"]
 addopts = "-q --tb=short"
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
