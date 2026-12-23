@@ -1,4 +1,5 @@
 """Check changed text, paths and commit metadata. Keep private values out of logs."""
+
 import os
 import re
 import subprocess
@@ -17,7 +18,8 @@ PHONE = re.compile(rb"(?<![\d.])(?:\+?1[ .-]?)?\(?[2-9]\d{2}\)?[ .-][2-9]\d{2}[ 
 HOME = re.compile(rb"(?<![a-z0-9_.-])(?:[A-Z]:[\\/]|/)(?:Users|home)[\\/]+([a-z0-9_.-]+)[\\/]", re.I)
 FILES = re.compile(
     rb"(?:^|/)(?:application_profile\.json|job_search_tracker\.csv|split-identifiers\.txt|"
-    rb"seen_jobs\.json|(?:resume|cv|passport|tax.return|bank.statement|cover.letter)[-_ ].*\.(?:pdf|docx))$", re.I
+    rb"seen_jobs\.json|(?:resume|cv|passport|tax.return|bank.statement|cover.letter)[-_ ].*\.(?:pdf|docx))$",
+    re.I,
 )
 issues = set()
 
@@ -25,11 +27,13 @@ issues = set()
 def check(line, location):
     if EMAIL.search(line):
         issues.add((location, "personal email"))
-    if any(b"555" != re.sub(rb"\D", b"", m[0])[-7:-4] for m in PHONE.finditer(line)):
+    if any(re.sub(rb"\D", b"", m[0])[-7:-4] != b"555" for m in PHONE.finditer(line)):
         issues.add((location, "phone number"))
     if re.search(rb"\b\d{3}-\d{2}-\d{4}\b", line):
         issues.add((location, "government identifier"))
-    if re.search(rb"\b\d{1,6} [a-z][a-z .]{1,40} (?:street|road|avenue|lane|drive), [a-z .]+, [a-z]{2} \d{5}\b", line, re.I):
+    if re.search(
+        rb"\b\d{1,6} [a-z][a-z .]{1,40} (?:street|road|avenue|lane|drive), [a-z .]+, [a-z]{2} \d{5}\b", line, re.I
+    ):
         issues.add((location, "postal address"))
     for match in HOME.finditer(line):
         if match[1].lower() not in (b"user", b"username", b"runner", b"example", b"test", b"alice", b"bob", b"root"):
