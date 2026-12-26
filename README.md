@@ -4,6 +4,21 @@
 
 <img width="2560" height="1280" alt="GitHub social preview, 1280 × 640@2x" src="https://github.com/user-attachments/assets/3741b8ea-2be5-439a-8f36-b1f3a191bdd7" />
 
+> **This repository is archived.** It was archived in December 2026 and is read-only: no
+> further updates are planned, and new issues and pull requests can't be opened.
+> The code and docs stay available under the MIT License.
+> Dependencies no longer get security updates here, so check them before you run the code.
+
+**Author:** Ben Kennedy (iLevyTate), ORCID [0009-0009-1337-0709](https://orcid.org/0009-0009-1337-0709)
+
+**Zenodo:** [10.5281/zenodo.14510406](https://doi.org/10.5281/zenodo.14510406). The newest deposited version is 1.3.0; the code here includes later fixes.
+
+**Related published chapters:**
+
+- [Beyond Intelligence](https://www.igi-global.com/chapter/beyond-intelligence/380428)
+  (Kennedy, Mohammad and Wyandt; IGI Global, 2025; DOI 10.4018/979-8-3373-4252-8.ch007).
+  IGI Global has issued a correction to this chapter, so use the publisher's current copy.
+
 [Current source](https://github.com/iLevyTate/scanue-v22) · [Release 1.3.0](https://github.com/iLevyTate/scanue-v22/releases/tag/1.3.0) · [Changes since 1.3.0](CHANGELOG.md#unreleased)
 
 ## **Overview**
